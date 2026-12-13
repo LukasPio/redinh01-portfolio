@@ -69,8 +69,8 @@ article .mono{margin:21px 0 6px}
 h3{font-size:clamp(22px,2.05vw,30px);line-height:1.2;letter-spacing:-.05em;margin:0 0 10px}
 h3 small{font-size:18px;color:var(--accent)}
 article p{max-width:54ch;font-size:15px}
-#services,#contact,footer{margin-top:60px;padding-top:32px;border-top:1px solid var(--line)}
-#services,#contact{display:grid;grid-template-columns:30% 1fr;gap:20px}
+#contact,footer{margin-top:60px;padding-top:32px;border-top:1px solid var(--line)}
+#contact{display:grid;grid-template-columns:30% 1fr;gap:20px}
 #services p,#contact p{max-width:58ch}
 .row{flex-wrap:wrap;margin-top:20px;gap:12px 24px}
 .row a{color:var(--accent);font-weight:650}
@@ -81,22 +81,40 @@ footer{justify-content:space-between;padding-bottom:32px;color:var(--muted);font
 h1{font-size:15.8vw}
 .intro{max-width:56ch}
 nav{gap:14px}
-nav .jump{display:none}
+nav{flex-wrap:wrap;height:auto;gap:0 22px;padding-top:14px}
+nav .jump{order:1;padding:12px 0 10px}
+nav:before{content:'';order:1;flex-basis:100%}
 }
 @media(max-width:700px){
-.grid,#services,#contact{grid-template-columns:1fr}
+.grid,#contact{grid-template-columns:1fr}
 .grid{gap:38px}
-nav{height:66px;font-size:13px;gap:10px}
+nav{font-size:13px;column-gap:12px}
 .identity{font-size:15px;gap:5px}
 .identity svg{width:25px}
 .cta{padding:7px 10px}
 .heading{gap:10px}
 .heading a{font-size:11px}
-#contact,#services,footer{margin-top:36px;padding-top:24px}
+#contact,footer{margin-top:36px;padding-top:24px}
 footer{flex-wrap:wrap;gap:12px}
 article .mono{margin-top:15px}
 }
 @media(prefers-reduced-motion:reduce){img{transition:none}}
+
+.jump[aria-current]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+.jump{padding:10px 0}
+#services{scroll-margin-top:130px;outline:none}
+#work{scroll-margin-top:100px}
+body[data-view="work"] #services,body[data-view="services"] :is(#work,#about){display:none}
+.service{display:grid;grid-template-columns:42px 28% 1fr auto;gap:24px;align-items:center;padding:30px 0;border-top:1px solid var(--line)}
+.service svg{width:34px;fill:none;stroke:var(--accent);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.service h3{margin:0}
+.service a{font-weight:650;font-size:14px;color:var(--accent)}
+.service a:hover{text-decoration:underline}
+@media(max-width:940px){
+  .service{grid-template-columns:34px 1fr;gap:12px 16px;padding:24px 0}
+  .service p,.service>span{grid-column:2}
+  .service svg{width:28px}
+}
 </style>
 </head>
 <body id="top">
@@ -140,15 +158,41 @@ article .mono{margin-top:15px}
 </article>
     </div>
   </section>
-  <section id="services">
-    <h2><span lang="en">What I edit</span><span lang="pt-BR">O que eu edito</span></h2>
-    <div><h3><span lang="en">Matches, stream highlights & Shorts</span><span lang="pt-BR">Partidas, melhores momentos e Shorts</span></h3>
-    <p><span lang="en">Send me a full stream or a single game. I can pick the moments, edit the YouTube video, cut vertical clips and design a thumbnail to match your channel.</span><span lang="pt-BR">Pode mandar a live inteira ou uma partida só. Seleciono os momentos, edito o vídeo pro YouTube e também faço cortes verticais e thumbnails no estilo do seu canal.</span></p></div>
+  <section id="services" aria-labelledby="service-title" tabindex="-1">
+    <header class="hero">
+      <div><div class="mono">REDINH01.MP4 &nbsp; / &nbsp; <span lang="en">Work with me</span><span lang="pt-BR">Trabalhe comigo</span></div>
+      <h1 id="service-title"><span lang="en">SERVICES</span><span lang="pt-BR">SERVIÇOS</span><b>.</b></h1></div>
+      <p class="intro"><span lang="en">Need one video or a regular editor? Pick a single service or put together a monthly plan for your channel.</span><span lang="pt-BR">Precisa de um vídeo ou de um editor fixo? Dá pra contratar um serviço avulso ou combinar um pacote mensal pro seu canal.</span></p>
+    </header>
+    <article class="service">
+      <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="2" y="4" width="28" height="20" rx="2"/><path d="M13 10l7 4-7 4zM3 28h26M10 26v4"/></svg>
+      <h3><span lang="en">Long-form editing</span><span lang="pt-BR">Edição de vídeos longos</span></h3>
+      <p><span lang="en">Send the full VOD or a single match. I pick the plays, keep the calls that set them up and cut the downtime between fights.</span><span lang="pt-BR">Pode mandar a live inteira ou uma partida. Seleciono as jogadas, mantenho as calls que ajudam a entender cada lance e corto o tempo morto entre as lutas.</span></p>
+      <span lang="en"><a href="mailto:contact.redinh01@gmail.com?subject=Quote%20request%20-%20Long-form%20editing" aria-label="Get a quote for Long-form editing">Get a quote ↗</a></span><span lang="pt-BR"><a href="mailto:contact.redinh01@gmail.com?subject=Or%C3%A7amento%20-%20Edi%C3%A7%C3%A3o%20de%20v%C3%ADdeos%20longos" aria-label="Pedir orçamento para Edição de vídeos longos">Pedir orçamento ↗</a></span>
+    </article>
+    <article class="service">
+      <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="7" y="2" width="18" height="28" rx="3"/><path d="M14 26h4M11 17h10M11 21h6M14 7l5 3-5 3z"/></svg>
+      <h3><span lang="en">Shorts, Reels & TikTok</span><span lang="pt-BR">Edição de vídeos curtos</span></h3>
+      <p><span lang="en">I turn a play, a reaction or a quick tip into a vertical clip. I reframe the gameplay and facecam so captions stay clear of the action.</span><span lang="pt-BR">Transformo uma jogada, uma reação ou uma dica em um corte vertical. Reenquadro a gameplay e a câmera pra legenda não cobrir o que importa.</span></p>
+      <span lang="en"><a href="mailto:contact.redinh01@gmail.com?subject=Quote%20request%20-%20Shorts%2C%20Reels%20%26%20TikTok" aria-label="Get a quote for Shorts, Reels & TikTok">Get a quote ↗</a></span><span lang="pt-BR"><a href="mailto:contact.redinh01@gmail.com?subject=Or%C3%A7amento%20-%20Edi%C3%A7%C3%A3o%20de%20v%C3%ADdeos%20curtos" aria-label="Pedir orçamento para Edição de vídeos curtos">Pedir orçamento ↗</a></span>
+    </article>
+    <article class="service">
+      <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="2"/><circle cx="10" cy="12" r="3"/><path d="M3 24l8-6 5 4 7-10 7 8"/></svg>
+      <h3><span lang="en">YouTube thumbnails</span><span lang="pt-BR">Thumbnails para YouTube</span></h3>
+      <p><span lang="en">I start with the title and the moment that sells the video. Then I build the cover around a champion, a reaction or a detail you can spot on a phone.</span><span lang="pt-BR">Parto do título e da cena que melhor resume o vídeo. Destaco o campeão, a reação ou aquele detalhe da partida que chama atenção até na tela do celular.</span></p>
+      <span lang="en"><a href="mailto:contact.redinh01@gmail.com?subject=Quote%20request%20-%20YouTube%20thumbnails" aria-label="Get a quote for YouTube thumbnails">Get a quote ↗</a></span><span lang="pt-BR"><a href="mailto:contact.redinh01@gmail.com?subject=Or%C3%A7amento%20-%20Thumbnails%20para%20YouTube" aria-label="Pedir orçamento para Thumbnails para YouTube">Pedir orçamento ↗</a></span>
+    </article>
+    <article class="service">
+      <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="24" rx="3"/><path d="M9 2v6M23 2v6M3 12h26M9 24v-4M16 24v-8M23 24v-6"/></svg>
+      <h3><span lang="en">Channel management</span><span lang="pt-BR">Gestão de canal</span></h3>
+      <p><span lang="en">I plan the upload calendar, write titles and descriptions, and schedule videos on YouTube. I review clicks and audience retention to help plan the next uploads.</span><span lang="pt-BR">Organizo o calendário, preparo títulos e descrições e agendo os vídeos no YouTube. Acompanho a taxa de cliques e a retenção pra decidir com você o que testar nos próximos vídeos.</span></p>
+      <span lang="en"><a href="mailto:contact.redinh01@gmail.com?subject=Quote%20request%20-%20Channel%20management" aria-label="Get a quote for Channel management">Get a quote ↗</a></span><span lang="pt-BR"><a href="mailto:contact.redinh01@gmail.com?subject=Or%C3%A7amento%20-%20Gest%C3%A3o%20de%20canal" aria-label="Pedir orçamento para Gestão de canal">Pedir orçamento ↗</a></span>
+    </article>
   </section>
   <section id="contact">
     <h2><span lang="en">Contact</span><span lang="pt-BR">Contato</span></h2>
-    <div><h3><span lang="en">What’s your next video?</span><span lang="pt-BR">Qual é o próximo vídeo?</span></h3>
-    <p><span lang="en">Send a link to your channel, the length of the raw footage and your deadline. I’ll get back to you with a quote.</span><span lang="pt-BR">Me manda o link do canal, a duração do material bruto e o prazo que você tem em mente. Com isso já consigo te passar um orçamento.</span></p>
+    <div id="quote"><h3><span lang="en">What do you need for your channel?</span><span lang="pt-BR">O que você precisa pro seu canal?</span></h3>
+    <p><span lang="en">Send a link to your channel, the services you need and your deadline. I’ll get back to you with a quote.</span><span lang="pt-BR">Me manda o link do canal, os serviços que você procura e o prazo que você tem em mente. Com isso já consigo te passar um orçamento.</span></p>
     <div class="row"><a href="mailto:contact.redinh01@gmail.com">contact.redinh01@gmail.com ↗</a>
     <button id="copy">Discord · redinh01 ⧉</button><span role="status"></span></div></div>
   </section>
@@ -164,6 +208,28 @@ picker.onchange = () => {
   try { localStorage.setItem('portfolio-language',picker.value) } catch {}
 };
 let current;
+function showView() {
+  const services = ['#services','#quote'].includes(location.hash);
+  const view = services ? 'services' : 'work';
+  const returning = document.body.dataset.view === 'services' && location.hash === '#work';
+  document.body.dataset.view = view;
+  for (const link of document.querySelectorAll('.jump')) {
+    if (link.hash === '#' + view) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  document.querySelector('.cta').hash = services ? 'quote' : 'contact';
+  document.querySelector('footer a').hash = services ? 'services' : 'top';
+  if (services && current) {
+    current.frame.replaceWith(current.link);
+    current = null;
+  }
+  if (location.hash === '#services' || returning) return window.scrollTo(0,0);
+  if (location.hash === '#work' || location.hash === '#quote') {
+    document.querySelector(services ? '#contact' : '#work').scrollIntoView();
+  }
+}
+window.addEventListener('hashchange',showView);
+showView();
 for (const link of document.querySelectorAll('[data-video]')) {
   link.onclick = event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
