@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909"><meta name="description" content="REDINH01 — freelance League of Legends video editor. Gaming highlights, YouTube videos and stream edits for creators worldwide.">
-<title>REDINH01 — League of Legends Video Editor</title>
-<meta property="og:title" content="REDINH01 — Video Editor"><meta property="og:description" content="Lucas Pio’s League of Legends edits featuring AloisNL and Thebausffs.">
+<meta name="theme-color" content="#090909"><meta name="description" content="Lucas Pio (redinh01) — edição de vídeos de League of Legends para YouTube. Veja as edições com AloisNL e Thebausffs.">
+<title>Lucas Pio — Editor de vídeo | League of Legends</title>
+<meta property="og:title" content="Lucas Pio — redinh01.mp4"><meta property="og:description" content="Edição de vídeos de League of Legends para YouTube. Projetos independentes com AloisNL e Thebausffs.">
 <meta property="og:image" content="https://i.ytimg.com/vi/PjeV4VAXVwQ/maxresdefault.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23ff781f'/%3E%3Cpath d='M17 48V16h17q13 0 13 11 0 9-9 11l11 10H36L25 36v12zm8-26v8h9q5 0 5-4t-5-4z' fill='%23090909'/%3E%3C/svg%3E">
 <script>
@@ -19,186 +19,263 @@ const automatic = detectLanguage(navigator.language, zone);
 function setLanguage(value) {
   const lang = ['pt-BR','en'].includes(value) ? value : automatic;
   document.documentElement.lang = lang;
-  document.title = lang === 'en' ? 'Lucas Pio — League of Legends Video Editor' : 'Lucas Pio — Editor de vídeo de League of Legends';
+  document.title = lang === 'en' ? 'Lucas Pio — League of Legends Video Editor' : 'Lucas Pio — Editor de vídeo | League of Legends';
 }
 setLanguage(preference);
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;500;650;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--accent:#ff781f;--line:#343434;--ink:#f6f5f2;--muted:#bcbab8}
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f7f6f2;--orange:#ff691d;--muted:#b8b8bc;--line:#303032}
 *{box-sizing:border-box}
-html:lang(en) [lang=pt-BR],html:lang(pt) [lang=en]{display:none}
-body{background:#090909;color:var(--ink);margin:auto;width:min(89%,1190px);font:16px/1.6 Inter,Arial,sans-serif}
-a,button,select{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
-button,select{border:0;background:none;padding:0}
-option{background:#181818}
-a:hover,button:hover,select:hover,b{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-nav,footer,.row,.identity,.heading{display:flex;align-items:center;gap:24px}
-nav{height:78px;border-bottom:1px solid var(--line);font-size:14px}
-.identity{gap:10px;font-weight:800;font-size:17px;letter-spacing:-.6px;margin-right:auto}
-.identity svg{width:34px;fill:var(--accent)}
-select,.mono,h2,.stamp{font:500 12px/1.4 Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
-.cta{background:var(--accent);color:#090909;font-weight:650;padding:9px 17px;border-radius:4px}
-.cta:hover{background:#ff9c54;color:#111}
-.hero{display:grid;grid-template-columns:60% 1fr;align-items:center;gap:4%;padding:clamp(38px,5vw,76px) 0}
-.mono,h2{color:var(--accent);margin:0}
-h1{margin:10px 0 0 -0.035em;font:800 clamp(62px,9.45vw,126px)/.94 'Barlow Condensed',Impact,'Arial Narrow',sans-serif;letter-spacing:-.045em;white-space:nowrap}
-h1 b{font-weight:inherit}
-p{margin:0;color:var(--muted);text-wrap:pretty}
-.intro{font-size:clamp(16px,1.45vw,20px);letter-spacing:-.025em;max-width:40ch}
-.intro strong{color:var(--ink);font-weight:650}
-.heading{justify-content:space-between;margin-bottom:22px;gap:16px}
-.heading h2{color:var(--ink)}
-.track{flex:1;position:relative;height:12px;background:repeating-linear-gradient(90deg,#505050 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#383838 0 1px,transparent 1px 8px) left bottom/100% 5px no-repeat}
-.track:before{content:'';position:absolute;left:27%;top:-3px;height:23px;width:11px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 28%,57% 45%,57% 100%,43% 100%,43% 45%,0 28%)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3vw,44px)}
-.screen{position:relative;aspect-ratio:16/9;background:#242424;overflow:hidden;border-radius:6px}
-.screen a,iframe,img{display:block;width:100%;height:100%;border:none}
-img{object-fit:cover;transition:transform .3s}
-.screen a:hover img{transform:scale(1.035)}
-.screen a:focus-visible{outline-offset:-4px}
-.play,.stamp{position:absolute;bottom:14px;background:#090909ef}
-.play{left:14px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
-.play:before{content:'';border:8px solid transparent;border-left:13px solid white;transform:translateX(6px)}
-.screen a:hover .play{background:var(--accent)}
-.screen a:hover .play:before{border-left-color:#090909}
-.stamp{right:14px;padding:3px 7px;border-radius:3px;color:white}
-article .mono{margin:21px 0 6px}
-h3{font-size:clamp(22px,2.05vw,30px);line-height:1.2;letter-spacing:-.05em;margin:0 0 10px}
-h3 small{font-size:18px;color:var(--accent)}
-article p{max-width:54ch;font-size:15px}
-#contact,footer{margin-top:60px;padding-top:32px;border-top:1px solid var(--line)}
-#contact{display:grid;grid-template-columns:30% 1fr;gap:20px}
-#services p,#contact p{max-width:58ch}
-.row{flex-wrap:wrap;margin-top:20px;gap:12px 24px}
-.row a{color:var(--accent);font-weight:650}
-.row a:hover{text-decoration:underline}
-footer{justify-content:space-between;padding-bottom:32px;color:var(--muted);font-size:12px}
-@media(max-width:850px){
-.hero{grid-template-columns:1fr;gap:24px}
-h1{font-size:15.8vw}
-.intro{max-width:56ch}
-nav{gap:14px}
-nav{flex-wrap:wrap;height:auto;gap:0 22px;padding-top:14px}
-nav .jump{order:1;padding:12px 0 10px}
-nav:before{content:'';order:1;flex-basis:100%}
+html:lang(en) [lang=pt-BR],html:lang(pt) [lang=en],body[data-view=services] :is(#about,#work),body:not([data-view=services]) #services{display:none}
+body{margin:auto;width:min(88%,1216px);color:var(--ink);background:var(--bg);font:16px/1.55 Inter,Arial,sans-serif;letter-spacing:-.018em}
+a,button,select{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;cursor:pointer;transition:color .18s,background .18s}
+button,select{background:none;border:0;padding:0}
+option{background:#19191b}
+a:hover,button:hover,select:hover,b,.identity span span,.mark,.num,.more,.action{color:var(--orange)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+p,h1,h2,h3{margin:0}
+p{color:var(--muted);text-wrap:pretty}
+.icon{width:1em;height:1em;stroke:currentColor;stroke-width:2;fill:none;flex:none}
+nav,.identity,.cta,.heading,.credit,.kicker,footer,.contacts :is(a,button),.action,.service a,.heading a,.credit a{display:flex;align-items:center}
+nav{border-bottom:1px solid var(--line);height:82px;gap:clamp(20px,3vw,48px);font-weight:600;font-size:14px}
+.identity{font-size:22px;letter-spacing:-.065em;font-weight:800;gap:10px;margin-right:auto}
+.mark{width:36px}
+.jump{position:relative;color:var(--muted);padding:10px 0}
+.jump[aria-current]{color:var(--ink)}
+.jump[aria-current]:after{content:'';position:absolute;height:2px;bottom:3px;left:0;right:0;background:var(--orange)}
+.language{font:13px Consolas,monospace;color:#ccc}
+select{padding:9px 0}
+.cta{padding:10px 18px;background:var(--orange);color:#090909;gap:16px;border-radius:6px;font-weight:700}
+.cta:hover{background:#ff944e;color:#090909}
+.cta .icon{width:17px;height:17px;stroke-width:2.5}
+.hero{display:grid;grid-template-columns:54% 1fr;gap:7%;align-items:center;padding:clamp(44px,5vw,78px) 0}
+.kicker,.style,.stamp,.num{font:600 12px/1.4 Consolas,'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em}
+.kicker{gap:14px;color:var(--orange);margin-bottom:18px}
+.kicker i{font-weight:400;color:#747476;font-style:normal}
+h1 svg{display:block;width:100%}
+.intro{font-size:clamp(16px,1.36vw,20px);letter-spacing:-.024em;max-width:44ch}
+.intro strong{color:var(--ink);font-weight:600}
+.more{display:inline-block;font-size:15px;font-weight:600;margin-top:14px}
+.more:hover,.service a:hover{color:var(--ink)}
+.more span:last-child{display:inline-block;margin-left:3px;transition:transform .2s}
+.more:hover span:last-child{transform:translateX(4px)}
+.heading{gap:22px;margin-bottom:20px}
+.heading h2{font-size:clamp(21px,2vw,28px);letter-spacing:-.055em;line-height:1.2}
+.heading a{font-size:14px;font-weight:600;gap:7px}
+.track{flex:1;height:14px;position:relative;background:repeating-linear-gradient(90deg,#48484c 0 1px,transparent 1px 45px),repeating-linear-gradient(90deg,#37373a 0 1px,transparent 1px 9px) left bottom/100% 6px no-repeat}
+.track:before{content:'';position:absolute;left:23%;top:-2px;height:22px;width:11px;background:var(--orange);clip-path:polygon(0 0,100% 0,100% 30%,58% 50%,58% 100%,42% 100%,42% 50%,0 30%)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,2.4vw,36px)}
+.screen{aspect-ratio:16/9;overflow:hidden;position:relative;background:#1b1b1d;border-radius:10px;isolation:isolate}
+.thumbnail,.screen img,iframe,.poster{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.thumbnail:focus-visible{outline-offset:-4px}
+.screen img{object-fit:cover;opacity:0;transition:transform .36s,opacity .2s}
+.screen img.loaded{opacity:1}
+.thumbnail:has(.loaded) .poster{visibility:hidden}
+.thumbnail:hover img{transform:scale(1.04)}
+.poster{background:repeating-linear-gradient(115deg,transparent 0 11px,#ffffff08 11px 12px),linear-gradient(120deg,#191520,#6248ae);font:italic 400 clamp(36px,4.9vw,70px)/.92 Impact,Arial,sans-serif;padding:8%;letter-spacing:.01em;color:white}
+.project+.project .poster{background:repeating-linear-gradient(115deg,transparent 0 11px,#ffffff08 11px 12px),linear-gradient(120deg,#231512,#a13c0a)}
+.poster em{color:#ffd096}
+.thumbnail:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 68%,#0009);box-shadow:inset 0 0 0 1px #ffffff18;border-radius:10px}
+.play,.stamp{position:absolute;bottom:6%;z-index:1}
+.play{display:grid;place-items:center;left:3.5%;width:clamp(42px,4vw,54px);aspect-ratio:1;border-radius:50%;background:var(--ink);transition:background .2s,transform .2s}
+.play:before{content:'';width:30%;height:34%;background:#111;clip-path:polygon(10% 0,100% 50%,10% 100%);margin-left:6%}
+.thumbnail:is(:hover,:focus-visible) .play{background:var(--orange);transform:scale(1.08)}
+.stamp{color:#fff;right:3.5%;padding:3px 7px;background:#000c;border-radius:4px;letter-spacing:.03em}
+.credit{justify-content:space-between;gap:10px;margin:18px 0 8px}
+h3{font-size:clamp(24px,2.15vw,32px);letter-spacing:-.055em;line-height:1.15}
+.credit .icon{font-size:16px;margin-left:9px;color:var(--orange)}
+.style{font-size:11px;color:#ff8b50;text-align:right;letter-spacing:.05em}
+.project p{max-width:56ch}
+#service-title{font-size:clamp(48px,8.4vw,120px);line-height:.98;font-weight:900;letter-spacing:-.06em}
+.service{display:grid;align-items:center;gap:2.5%;grid-template-columns:4% 28% 1fr auto;border-top:1px solid var(--line);padding:32px 0}
+.service h3{font-size:clamp(20px,1.9vw,26px)}
+.service a,.action{gap:8px;color:var(--orange);font-weight:600;font-size:14px}
+#contact{display:grid;grid-template-columns:54% 1fr;align-items:center;gap:7%;padding:58px 0 68px;border-top:1px solid var(--line)}
+body[data-view=services] #contact{margin-top:36px}
+body[data-view=work] #contact{margin-top:68px}
+#quote h2{font-weight:800;font-size:clamp(32px,4.2vw,60px);line-height:1.08;letter-spacing:-.065em;margin-bottom:16px}
+#quote p{max-width:49ch}
+.contacts{position:relative}
+.contacts :is(a,button){width:100%;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:clamp(15px,1.45vw,20px);font-weight:600;letter-spacing:-.03em}
+.contacts a svg{color:var(--orange)}
+.contacts button>span:first-child{color:var(--muted);font-weight:400}
+.contacts strong{color:var(--ink);font-weight:600;margin-left:6px}
+.contacts button:hover strong{color:var(--orange)}
+[role=status]{position:absolute;right:0;top:105%;color:var(--orange);font-size:14px}
+footer{border-top:1px solid var(--line);justify-content:space-between;gap:20px;padding:22px 0 30px;font-size:13px;color:#a1a1a6}
+footer a{white-space:nowrap;color:#eee}
+@media(max-width:1000px){
+  body{width:91%}
+  .hero,#contact{grid-template-columns:51% 1fr;gap:5%}
+  .credit{align-items:start;flex-direction:column;gap:6px;margin-bottom:10px}
+  .service{grid-template-columns:4% 30% 1fr}
+  .service>span[lang]{grid-column:3}
+  .service{row-gap:15px}
 }
-@media(max-width:700px){
-.grid,#contact{grid-template-columns:1fr}
-.grid{gap:38px}
-nav{font-size:13px;column-gap:12px}
-.identity{font-size:15px;gap:5px}
-.identity svg{width:25px}
-.cta{padding:7px 10px}
-.heading{gap:10px}
-.heading a{font-size:11px}
-#contact,footer{margin-top:36px;padding-top:24px}
-footer{flex-wrap:wrap;gap:12px}
-article .mono{margin-top:15px}
+@media(max-width:760px){
+  nav{gap:18px;height:68px}
+  .identity{font-size:19px;gap:6px}
+  .mark{width:28px}
+  .cta{padding:9px 12px;gap:8px}
+  .hero,#contact{grid-template-columns:1fr;gap:24px;padding:38px 0}
+  h1{max-width:520px}
+  .kicker{margin-bottom:14px;gap:10px;font-size:11px}
+  .intro{max-width:58ch}
+  .more{margin-top:10px}
+  .heading{gap:14px;margin-bottom:16px}
+  .grid{grid-template-columns:1fr;gap:34px}
+  .project p{max-width:none}
+  .poster{font-size:9vw}
+  .credit{align-items:center;flex-direction:row;margin:16px 0 8px}
+  .style{font-size:10px}
+  .service{grid-template-columns:28px 1fr;gap:12px;padding:24px 0}
+  .service p,.service>span[lang]{grid-column:2}
+  #service-title{font-size:14vw}
+  body[data-view] #contact{margin-top:40px;padding-bottom:55px;gap:12px}
+  footer{font-size:12px;align-items:start}
 }
-@media(prefers-reduced-motion:reduce){img{transition:none}}
-
-.jump[aria-current]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
-.jump{padding:10px 0}
-#services{scroll-margin-top:130px;outline:none}
-#work{scroll-margin-top:100px}
-body[data-view="work"] #services,body[data-view="services"] :is(#work,#about){display:none}
-.service{display:grid;grid-template-columns:42px 28% 1fr auto;gap:24px;align-items:center;padding:30px 0;border-top:1px solid var(--line)}
-.service svg{width:34px;fill:none;stroke:var(--accent);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.service h3{margin:0}
-.service a{font-weight:650;font-size:14px;color:var(--accent)}
-.service a:hover{text-decoration:underline}
-@media(max-width:940px){
-  .service{grid-template-columns:34px 1fr;gap:12px 16px;padding:24px 0}
-  .service p,.service>span{grid-column:2}
-  .service svg{width:28px}
+@media(max-width:590px){
+  body{width:89%}
+  nav{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;height:auto;padding-top:12px}
+  .language,.cta{grid-row:1}
+  .language{grid-column:2}
+  .cta{grid-column:3}
+  .jump{grid-row:2;width:max-content;text-align:left;padding:12px 0;grid-column:1}
+  .jump+.jump{margin-left:96px}
+  .jump[aria-current]:after{bottom:-1px}
+  .hero{padding:30px 0;gap:18px}
+  .heading h2{font-size:20px}
+  .heading a{font-size:13px}
+  .style{max-width:42%;text-wrap:balance}
+  .project p{font-size:15px}
+  footer{flex-direction:column;gap:12px}
 }
+@media(max-width:380px){
+  .cta .icon{display:none}
+  .identity{font-size:17px}
+  .mark{width:24px}
+  nav{column-gap:6px}
+  .kicker{font-size:10px;gap:7px}
+  .contacts a{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body id="top">
 <nav>
-  <a class="identity" href="#top"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M1 3h8v22H1zm11 0h5v22h-5zm9 0 15 11-15 11z"/></svg>Lucas Pio</a>
-  <a class="jump" href="#work"><span lang="en">Edits</span><span lang="pt-BR">Edições</span></a>
-  <a class="jump" href="#services"><span lang="en">Services</span><span lang="pt-BR">Serviços</span></a>
-  <select aria-label="Idioma / Language" id="language"><option value="auto">Auto</option><option value="pt-BR">PT-BR</option><option value="en">EN</option></select>
-  <a class="cta" href="#contact"><span lang="en">Contact</span><span lang="pt-BR">Contato</span> ↗</a>
+  <a class="identity" href="#top"><svg class="mark" viewBox="0 0 42 32" fill="currentColor" aria-hidden="true"><path d="M0 30 8 2h6L6 30zm10 0 8-28h6l-8 28zm10 0 8-28 14 14z"/></svg><span>redinh01<span>.mp4</span></span></a>
+  <a class="jump" href="#work"><span lang="pt-BR">Portfólio</span><span lang="en">Work</span></a>
+  <a class="jump" href="#services"><span lang="pt-BR">Serviços</span><span lang="en">Services</span></a>
+  <label class="language">
+    <select aria-label="Idioma / Language" id="language"><option value="auto">Auto</option><option value="pt-BR">PT-BR</option><option value="en">EN</option></select>
+  </label>
+  <a class="cta" href="#contact"><span lang="pt-BR">Contato</span><span lang="en">Contact</span><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 </nav>
 <main>
   <header class="hero" id="about">
-    <div><div class="mono"><span lang="en">Video editor</span><span lang="pt-BR">Editor de vídeo</span> &nbsp; / &nbsp; League of Legends</div>
-    <h1>REDINH01<b>.MP4</b></h1></div>
-    <p class="intro"><span lang="en"><strong>I’m Lucas, a video editor from Brazil.</strong> I’ve hit Master in League. When I cut a VOD, I like to keep the call that set up the play, especially when it aged badly.</span><span lang="pt-BR"><strong>Sou o Lucas, editor de vídeo do ABC Paulista.</strong> Já peguei Mestre no LoL. Quando edito uma partida, gosto de manter a call antes da jogada. Principalmente quando ela dá muito errado.</span></p>
+    <div>
+      <div class="kicker"><span lang="pt-BR">Editor de vídeo</span><span lang="en">Video editor</span><i>/</i> League of Legends</div>
+      <h1><svg role="img" aria-label="Lucas Pio" viewBox="0 0 628 122" fill="currentColor">
+  <g transform="translate(13 1) skewX(-6)" fill-rule="evenodd">
+    <path d="M0 0h29v95h32v25H0z"/>
+    <path d="M65 0h29v90q0 8 8 8t8-8V0h29v88q0 33-37 33T65 88z"/>
+    <path d="M218 48h-29V31q0-9-8-9t-8 9v58q0 9 8 9t8-9V70h29v18q0 33-37 33t-37-33V32q0-33 37-33t37 33z"/>
+    <path d="M218 120 235 0h45l17 120h-30l-2-20h-17l-2 20zm32-43h13l-6-55z"/>
+    <path d="M372 40h-28V29q0-8-8-8-7 0-7 8 0 9 17 20 27 16 27 40 0 32-37 32-37 0-37-32V78h29v12q0 9 8 9t8-8q0-10-18-21-26-16-26-39 0-32 36-32t36 32z"/>
+    <path d="M405 0h38q35 0 35 33v14q0 33-35 33h-9v40h-29zm29 23v34h7q8 0 8-10V33q0-10-8-10z"/>
+    <path d="M483 0h29v120h-29z"/>
+    <path d="M517 32q0-33 38-33t38 33v56q0 33-38 33t-38-33zm29-1v58q0 9 9 9t9-9V31q0-9-9-9t-9 9z"/>
+    <path fill="var(--orange)" d="M598 93h28v27h-28z"/>
+  </g>
+</svg></h1>
+    </div>
+    <div class="intro">
+      <p><span lang="pt-BR"><strong>Edito vídeos de LoL para o YouTube.</strong> Já peguei Mestre e seleciono as jogadas direto da sua live. Você não precisa rever a VOD inteira pra me dizer onde cortar.</span><span lang="en"><strong>I edit League videos for YouTube.</strong> I’ve hit Master and I pick the plays myself. Send me the full stream and skip the hours of rewatching your own VOD for timestamps.</span></p>
+      <a class="more" href="#services"><span lang="pt-BR">Ver serviços</span><span lang="en">View services</span> <span aria-hidden="true">→</span></a>
+    </div>
   </header>
-  <section id="work">
-    <div class="heading"><h2><span lang="en">Personal edits</span><span lang="pt-BR">Edições autorais</span></h2><div class="track"></div><a class="mono" href="https://www.youtube.com/@redinh01.mp4" target="_blank" rel="noopener">YouTube ↗</a></div>
+  <section id="work" aria-labelledby="edits">
+    <div class="heading">
+      <h2 id="edits"><span lang="pt-BR">Minhas edições</span><span lang="en">My edits</span></h2>
+      <div class="track" aria-hidden="true"></div>
+      <a href="https://www.youtube.com/@redinh01.mp4" target="_blank" rel="noopener">YouTube <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </div>
     <div class="grid">
-<article>
-  <div class="screen">
-    <a href="https://www.youtube.com/watch?v=PjeV4VAXVwQ" data-video="PjeV4VAXVwQ">
-      <img src="https://i.ytimg.com/vi/PjeV4VAXVwQ/maxresdefault.jpg" alt="AloisNL — AI Coach Gone Wrong" onload="if(this.naturalWidth<=120)this.onerror?.()" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
-      <span class="play" aria-hidden="true"></span><span class="stamp">7:36</span>
-    </a>
-  </div>
-  <div class="mono">01 &nbsp;/&nbsp; AloisNL &nbsp;·&nbsp; <span lang="en">Light edit</span><span lang="pt-BR">Edição leve</span></div>
-  <h3><a href="https://www.youtube.com/watch?v=PjeV4VAXVwQ" target="_blank" rel="noopener">AI Coach Gone Wrong <small>↗</small></a></h3>
-  <p><span lang="en">I kept the cuts simple and the effects minimal so you can hear every interruption and catch Alois’s reaction as he tries to turn off his AI coach.</span><span lang="pt-BR">Usei cortes simples e poucos efeitos pra deixar a graça nas interrupções do coach de IA e nas reações do Alois enquanto ele tenta desligar o assistente.</span></p>
-</article>
-<article>
-  <div class="screen">
-    <a href="https://www.youtube.com/watch?v=cAdEO9dkp5Y" data-video="cAdEO9dkp5Y">
-      <img src="https://i.ytimg.com/vi/cAdEO9dkp5Y/maxresdefault.jpg" alt="Thebausffs — Thebaus goes 13/2 as Jhingle?" onload="if(this.naturalWidth<=120)this.onerror?.()" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
-      <span class="play" aria-hidden="true"></span><span class="stamp">7:44</span>
-    </a>
-  </div>
-  <div class="mono">02 &nbsp;/&nbsp; Thebausffs &nbsp;·&nbsp; <span lang="en">SFX &amp; visual effects</span><span lang="pt-BR">SFX e efeitos visuais</span></div>
-  <h3><a href="https://www.youtube.com/watch?v=cAdEO9dkp5Y" target="_blank" rel="noopener">Thebaus goes 13/2 as Jhingle? <small>↗</small></a></h3>
-  <p><span lang="en">Jhin jungle, a 13/2 scoreline and plenty of Baus reactions. I used sound effects and visual gags to make the punchlines land between plays.</span><span lang="pt-BR">O Baus pegou Jhin na jungle e terminou 13/2. Usei efeitos sonoros e visuais pra destacar as jogadas e dar mais graça às reações dele.</span></p>
-</article>
+    <article class="project">
+      <div class="screen">
+        <a class="thumbnail" href="https://www.youtube.com/watch?v=PjeV4VAXVwQ" data-video="PjeV4VAXVwQ" aria-label="AloisNL — AI Coach Gone Wrong">
+          <span class="poster" aria-hidden="true">AI COACH<br><em>GONE WRONG</em></span>
+          <img src="https://i.ytimg.com/vi/PjeV4VAXVwQ/maxresdefault.jpg" width="1280" height="720" alt="AloisNL — AI Coach Gone Wrong" onload="if(this.naturalWidth>120)this.classList.add('loaded');else this.onerror()" onerror="if(this.src.includes('maxresdefault'))this.src=this.src.replace('maxresdefault','hqdefault');else this.remove()">
+          <span class="play" aria-hidden="true"></span><span class="stamp">7:36</span>
+        </a>
+      </div>
+      <div class="credit"><h3><a href="https://www.youtube.com/watch?v=PjeV4VAXVwQ" target="_blank" rel="noopener">AloisNL <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+        <div class="style"><span lang="pt-BR">Edição leve</span><span lang="en">Light edit</span></div>
+      </div>
+      <p><span lang="pt-BR">O Alois só quer desligar o coach de IA. Deixei as interrupções e as pausas dele ditarem o ritmo dos cortes, com poucos efeitos.</span><span lang="en">Alois just wants to turn off his AI coach. I kept the pauses between each interruption and his reaction. That silence is half the joke.</span></p>
+    </article>
+    <article class="project">
+      <div class="screen">
+        <a class="thumbnail" href="https://www.youtube.com/watch?v=cAdEO9dkp5Y" data-video="cAdEO9dkp5Y" aria-label="Thebausffs — Thebaus goes 13/2 as Jhingle?">
+          <span class="poster" aria-hidden="true">JHIN JG<br><em>13/2?</em></span>
+          <img src="https://i.ytimg.com/vi/cAdEO9dkp5Y/maxresdefault.jpg" width="1280" height="720" alt="Thebausffs — Thebaus goes 13/2 as Jhingle?" onload="if(this.naturalWidth>120)this.classList.add('loaded');else this.onerror()" onerror="if(this.src.includes('maxresdefault'))this.src=this.src.replace('maxresdefault','hqdefault');else this.remove()">
+          <span class="play" aria-hidden="true"></span><span class="stamp">7:44</span>
+        </a>
+      </div>
+      <div class="credit"><h3><a href="https://www.youtube.com/watch?v=cAdEO9dkp5Y" target="_blank" rel="noopener">Thebausffs <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+        <div class="style"><span lang="pt-BR">Efeitos visuais e sonoros</span><span lang="en">Visual &amp; sound effects</span></div>
+      </div>
+      <p><span lang="pt-BR">O Baus foi de Jhin na jungle e terminou 13/2. Aproveitei as reações dele pra encaixar as piadas e marquei as jogadas com efeitos sonoros.</span><span lang="en">Baus picks Jhin jungle and goes 13/2. I leaned into the chaos with visual gags and sound effects timed to his reactions.</span></p>
+    </article>
     </div>
   </section>
-  <section id="services" aria-labelledby="service-title" tabindex="-1">
+  <section id="services" aria-labelledby="service-title">
     <header class="hero">
-      <div><div class="mono">REDINH01.MP4 &nbsp; / &nbsp; <span lang="en">Work with me</span><span lang="pt-BR">Trabalhe comigo</span></div>
-      <h1 id="service-title"><span lang="en">SERVICES</span><span lang="pt-BR">SERVIÇOS</span><b>.</b></h1></div>
-      <p class="intro"><span lang="en">Need one video or a regular editor? Pick a single service or put together a monthly plan for your channel.</span><span lang="pt-BR">Precisa de um vídeo ou de um editor fixo? Dá pra contratar um serviço avulso ou combinar um pacote mensal pro seu canal.</span></p>
+      <div><div class="kicker">redinh01.mp4 <i>/</i> YouTube</div>
+      <h2 id="service-title"><span lang="pt-BR">Serviços</span><span lang="en">Services</span><b>.</b></h2></div>
+      <p class="intro"><span lang="pt-BR">Faço edições avulsas e pacotes mensais. Se você quiser, também posso cuidar das thumbnails e da publicação dos vídeos.</span><span lang="en">I take on one-off edits and monthly projects. I can also handle thumbnails and publishing for your channel.</span></p>
     </header>
     <article class="service">
-      <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="2" y="4" width="28" height="20" rx="2"/><path d="M13 10l7 4-7 4zM3 28h26M10 26v4"/></svg>
-      <h3><span lang="en">Long-form editing</span><span lang="pt-BR">Edição de vídeos longos</span></h3>
-      <p><span lang="en">Send the full VOD or a single match. I pick the plays, keep the calls that set them up and cut the downtime between fights.</span><span lang="pt-BR">Pode mandar a live inteira ou uma partida. Seleciono as jogadas, mantenho as calls que ajudam a entender cada lance e corto o tempo morto entre as lutas.</span></p>
-      <span lang="en"><a href="mailto:contact.redinh01@gmail.com?subject=Quote%20request%20-%20Long-form%20editing" aria-label="Get a quote for Long-form editing">Get a quote ↗</a></span><span lang="pt-BR"><a href="mailto:contact.redinh01@gmail.com?subject=Or%C3%A7amento%20-%20Edi%C3%A7%C3%A3o%20de%20v%C3%ADdeos%20longos" aria-label="Pedir orçamento para Edição de vídeos longos">Pedir orçamento ↗</a></span>
+      <span class="num" aria-hidden="true">01</span>
+      <h3><span lang="pt-BR">Vídeos para o YouTube</span><span lang="en">YouTube videos</span></h3>
+      <p><span lang="pt-BR">Em vídeos educativos, mantenho o raciocínio por trás das jogadas. Em highlights, combino os lances com as calls e as reações da live.</span><span lang="en">Send the full stream, no timestamps needed. I’ll cut it to fit your channel, from a matchup breakdown to a solo queue highlight reel.</span></p>
+      <span lang="pt-BR"><a href="mailto:contact.redinh01@gmail.com?subject=Or%C3%A7amento%20%7C%20V%C3%ADdeos%20para%20o%20YouTube" aria-label="Pedir orçamento para Vídeos para o YouTube">Pedir orçamento <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 19 19 5M5 5h14v14"/></svg></a></span><span lang="en"><a href="mailto:contact.redinh01@gmail.com?subject=Quote%20%7C%20YouTube%20videos" aria-label="Get a quote for YouTube videos">Get a quote <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 19 19 5M5 5h14v14"/></svg></a></span>
     </article>
     <article class="service">
-      <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="7" y="2" width="18" height="28" rx="3"/><path d="M14 26h4M11 17h10M11 21h6M14 7l5 3-5 3z"/></svg>
-      <h3><span lang="en">Shorts, Reels & TikTok</span><span lang="pt-BR">Edição de vídeos curtos</span></h3>
-      <p><span lang="en">I turn a play, a reaction or a quick tip into a vertical clip. I reframe the gameplay and facecam so captions stay clear of the action.</span><span lang="pt-BR">Transformo uma jogada, uma reação ou uma dica em um corte vertical. Reenquadro a gameplay e a câmera pra legenda não cobrir o que importa.</span></p>
-      <span lang="en"><a href="mailto:contact.redinh01@gmail.com?subject=Quote%20request%20-%20Shorts%2C%20Reels%20%26%20TikTok" aria-label="Get a quote for Shorts, Reels & TikTok">Get a quote ↗</a></span><span lang="pt-BR"><a href="mailto:contact.redinh01@gmail.com?subject=Or%C3%A7amento%20-%20Edi%C3%A7%C3%A3o%20de%20v%C3%ADdeos%20curtos" aria-label="Pedir orçamento para Edição de vídeos curtos">Pedir orçamento ↗</a></span>
+      <span class="num" aria-hidden="true">02</span>
+      <h3><span lang="pt-BR">Shorts, Reels e TikTok</span><span lang="en">Shorts, Reels &amp; TikTok</span></h3>
+      <p><span lang="pt-BR">Escolho trechos que funcionam fora do contexto da live e edito em formato vertical. Ajusto a câmera e as legendas pra deixar a jogada visível.</span><span lang="en">I pick moments that make sense on their own, then frame the gameplay, facecam and captions for vertical video.</span></p>
+      <span lang="pt-BR"><a href="mailto:contact.redinh01@gmail.com?subject=Or%C3%A7amento%20%7C%20Shorts%2C%20Reels%20e%20TikTok" aria-label="Pedir orçamento para Shorts, Reels e TikTok">Pedir orçamento <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 19 19 5M5 5h14v14"/></svg></a></span><span lang="en"><a href="mailto:contact.redinh01@gmail.com?subject=Quote%20%7C%20Shorts%2C%20Reels%20%26amp%3B%20TikTok" aria-label="Get a quote for Shorts, Reels &amp; TikTok">Get a quote <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 19 19 5M5 5h14v14"/></svg></a></span>
     </article>
     <article class="service">
-      <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="2"/><circle cx="10" cy="12" r="3"/><path d="M3 24l8-6 5 4 7-10 7 8"/></svg>
-      <h3><span lang="en">YouTube thumbnails</span><span lang="pt-BR">Thumbnails para YouTube</span></h3>
-      <p><span lang="en">I start with the title and the moment that sells the video. Then I build the cover around a champion, a reaction or a detail you can spot on a phone.</span><span lang="pt-BR">Parto do título e da cena que melhor resume o vídeo. Destaco o campeão, a reação ou aquele detalhe da partida que chama atenção até na tela do celular.</span></p>
-      <span lang="en"><a href="mailto:contact.redinh01@gmail.com?subject=Quote%20request%20-%20YouTube%20thumbnails" aria-label="Get a quote for YouTube thumbnails">Get a quote ↗</a></span><span lang="pt-BR"><a href="mailto:contact.redinh01@gmail.com?subject=Or%C3%A7amento%20-%20Thumbnails%20para%20YouTube" aria-label="Pedir orçamento para Thumbnails para YouTube">Pedir orçamento ↗</a></span>
+      <span class="num" aria-hidden="true">03</span>
+      <h3><span lang="pt-BR">Thumbnails</span><span lang="en">Thumbnails</span></h3>
+      <p><span lang="pt-BR">Crio a thumb junto com o título. Pra mostrar que o Baus jogou de Jhin na jungle, por exemplo, basta colocar o Smite ao lado do campeão.</span><span lang="en">I design the thumbnail alongside the title. For a Jhin jungle video, a shot of Jhin next to Smite already tells half the story.</span></p>
+      <span lang="pt-BR"><a href="mailto:contact.redinh01@gmail.com?subject=Or%C3%A7amento%20%7C%20Thumbnails" aria-label="Pedir orçamento para Thumbnails">Pedir orçamento <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 19 19 5M5 5h14v14"/></svg></a></span><span lang="en"><a href="mailto:contact.redinh01@gmail.com?subject=Quote%20%7C%20Thumbnails" aria-label="Get a quote for Thumbnails">Get a quote <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 19 19 5M5 5h14v14"/></svg></a></span>
     </article>
     <article class="service">
-      <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="24" rx="3"/><path d="M9 2v6M23 2v6M3 12h26M9 24v-4M16 24v-8M23 24v-6"/></svg>
-      <h3><span lang="en">Channel management</span><span lang="pt-BR">Gestão de canal</span></h3>
-      <p><span lang="en">I plan the upload calendar, write titles and descriptions, and schedule videos on YouTube. I review clicks and audience retention to help plan the next uploads.</span><span lang="pt-BR">Organizo o calendário, preparo títulos e descrições e agendo os vídeos no YouTube. Acompanho a taxa de cliques e a retenção pra decidir com você o que testar nos próximos vídeos.</span></p>
-      <span lang="en"><a href="mailto:contact.redinh01@gmail.com?subject=Quote%20request%20-%20Channel%20management" aria-label="Get a quote for Channel management">Get a quote ↗</a></span><span lang="pt-BR"><a href="mailto:contact.redinh01@gmail.com?subject=Or%C3%A7amento%20-%20Gest%C3%A3o%20de%20canal" aria-label="Pedir orçamento para Gestão de canal">Pedir orçamento ↗</a></span>
+      <span class="num" aria-hidden="true">04</span>
+      <h3><span lang="pt-BR">Gestão do canal</span><span lang="en">Channel management</span></h3>
+      <p><span lang="pt-BR">Preparo os títulos e as descrições, organizo o calendário e agendo as postagens. Acompanho a taxa de cliques e a retenção pra ajustar as próximas edições.</span><span lang="en">I write titles and descriptions, plan the upload schedule and publish each video. Then I check what viewers clicked on and where they dropped off.</span></p>
+      <span lang="pt-BR"><a href="mailto:contact.redinh01@gmail.com?subject=Or%C3%A7amento%20%7C%20Gest%C3%A3o%20do%20canal" aria-label="Pedir orçamento para Gestão do canal">Pedir orçamento <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 19 19 5M5 5h14v14"/></svg></a></span><span lang="en"><a href="mailto:contact.redinh01@gmail.com?subject=Quote%20%7C%20Channel%20management" aria-label="Get a quote for Channel management">Get a quote <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 19 19 5M5 5h14v14"/></svg></a></span>
     </article>
   </section>
   <section id="contact">
-    <h2><span lang="en">Contact</span><span lang="pt-BR">Contato</span></h2>
-    <div id="quote"><h3><span lang="en">What do you need for your channel?</span><span lang="pt-BR">O que você precisa pro seu canal?</span></h3>
-    <p><span lang="en">Send a link to your channel, the services you need and your deadline. I’ll get back to you with a quote.</span><span lang="pt-BR">Me manda o link do canal, os serviços que você procura e o prazo que você tem em mente. Com isso já consigo te passar um orçamento.</span></p>
-    <div class="row"><a href="mailto:contact.redinh01@gmail.com">contact.redinh01@gmail.com ↗</a>
-    <button id="copy">Discord · redinh01 ⧉</button><span role="status"></span></div></div>
+    <div id="quote">
+      <h2><span lang="pt-BR">Vamos conversar?</span><span lang="en">Let’s talk<b>.</b></span></h2>
+      <p><span lang="pt-BR">Pra pedir um orçamento, me manda o link do seu canal e um vídeo de referência. Pode ser pelo Discord ou por e-mail.</span><span lang="en">For a quote, send me your channel, an example of the editing style you like and how many videos you need.</span></p>
+    </div>
+    <div class="contacts">
+      <a href="mailto:contact.redinh01@gmail.com">contact.redinh01@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button id="copy" type="button"><span>Discord <strong>redinh01</strong></span><span class="action"><span lang="pt-BR">Copiar</span><span lang="en">Copy</span><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5v-.5A1.5 1.5 0 0 0 14.5 3h-10A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H5"/></svg></span></button>
+      <span role="status"></span>
+    </div>
   </section>
 </main>
-<footer><span lang="en">Independent portfolio edits. No affiliation with Riot Games or the featured creators.</span><span lang="pt-BR">Edições independentes para portfólio, sem vínculo com a Riot Games ou os criadores.</span>
-<a href="#top"><span lang="en">Back to top</span><span lang="pt-BR">Voltar ao topo</span> ↑</a></footer>
+<footer><span lang="pt-BR">Projetos independentes de portfólio, sem vínculo com os criadores ou com a Riot Games.</span><span lang="en">Independent portfolio edits. No affiliation with the featured creators or Riot Games.</span>
+<a href="#top"><span lang="pt-BR">Voltar ao topo</span><span lang="en">Back to top</span> ↑</a></footer>
 <script>
 const picker = document.querySelector('#language');
 picker.value = ['en','pt-BR'].includes(preference) ? preference : 'auto';
@@ -223,7 +300,7 @@ function showView() {
     current.frame.replaceWith(current.link);
     current = null;
   }
-  if (location.hash === '#services' || returning) return window.scrollTo(0,0);
+  if (location.hash === '#services' || location.hash === '#top' || returning) return window.scrollTo(0,0);
   if (location.hash === '#work' || location.hash === '#quote') {
     document.querySelector(services ? '#contact' : '#work').scrollIntoView();
   }
@@ -236,7 +313,7 @@ for (const link of document.querySelectorAll('[data-video]')) {
     event.preventDefault();
     if (current) current.frame.replaceWith(current.link);
     const frame = document.createElement('iframe');
-    frame.title = link.querySelector('img').alt;
+    frame.title = link.getAttribute('aria-label');
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
